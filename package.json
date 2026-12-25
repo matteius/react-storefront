@@ -121,7 +121,7 @@
 		"eslint": "9.39.1",
 		"eslint-config-next": "16.0.7",
 		"husky": "8.0.3",
-		"knip": "5.41.1",
+		"knip": "5.88.1",
 		"lint-staged": "15.1.0",
 		"postcss": "8.5.31",
 		"postcss-import": "16.1.1",

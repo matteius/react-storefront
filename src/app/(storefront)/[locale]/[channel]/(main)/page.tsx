@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { buildStorefrontPath } from "@/lib/storefront-path";
+import { optionalBrowse } from "@/lib/content/optional-browse";
 import { Suspense } from "react";
 import { brandConfig } from "@/config/brand";
 import { resolveLocaleFromSlug } from "@/config/locale";
@@ -106,7 +109,17 @@ function HomePageFallback() {
  */
 async function HomePageContent({ params }: { params: HomeParams }) {
 	const { locale, channel } = await params;
-	const content = await getStorefrontContent(channel, locale);
+	const content = await optionalBrowse(getStorefrontContent(channel, locale));
+	if (!content) {
+		return (
+			<div className="container-content py-16">
+				<h1>{brandConfig.siteName}</h1>
+				<Link className="underline" href={buildStorefrontPath(locale, channel, "/products")}>
+					Browse products
+				</Link>
+			</div>
+		);
+	}
 	const { hero, featuredCollection, categories, brandStory, values, editorial } = content.surfaces.homepage;
 
 	// Source real product imagery from the same cached collection the featured

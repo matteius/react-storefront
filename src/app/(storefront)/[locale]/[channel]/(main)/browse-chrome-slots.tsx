@@ -1,3 +1,4 @@
+import { optionalBrowse } from "@/lib/content/optional-browse";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { io } from "next/cache";
@@ -21,9 +22,9 @@ export type BrowseRouteParams = Promise<{ locale: string; channel: string }>;
 /** Cached announcement copy + policy interpolation; nested Suspense for dismiss cookie. */
 export async function AnnouncementBarSlot({ params }: { params: BrowseRouteParams }) {
 	const { locale, channel } = await params;
-	const announcement = await getAnnouncementBarProps(channel, locale);
+	const announcement = await optionalBrowse(getAnnouncementBarProps(channel, locale));
 
-	if (!announcement.message.trim()) {
+	if (!announcement?.message.trim()) {
 		return null;
 	}
 
@@ -53,8 +54,9 @@ export async function AnnouncementBarSlot({ params }: { params: BrowseRouteParam
  */
 export async function CartDrawerSlot({ params }: { params: BrowseRouteParams }) {
 	const { locale: localeSlug, channel } = await params;
-	const content = await getStorefrontContent(channel, localeSlug);
+	const content = await optionalBrowse(getStorefrontContent(channel, localeSlug));
 
+	if (!content) return null;
 	return (
 		<CartDrawerWrapper
 			channel={channel}
@@ -69,11 +71,12 @@ export async function CartDrawerSlot({ params }: { params: BrowseRouteParams }) 
 export async function HeaderNavSlot({ params }: { params: BrowseRouteParams }) {
 	const { locale, channel } = await params;
 	const [navItems, content, tNavHeader] = await Promise.all([
-		getNavbarMenuItems(channel, locale).then((items) => serializeMenuForNav(items ?? [])),
-		getStorefrontContent(channel, locale),
+		optionalBrowse(getNavbarMenuItems(channel, locale)).then((items) => serializeMenuForNav(items ?? [])),
+		optionalBrowse(getStorefrontContent(channel, locale)),
 		getTranslations({ locale, namespace: "nav.header" }),
 	]);
 
+	if (!content) return null;
 	return (
 		<nav
 			className="hidden flex-1 justify-center lg:ml-10 lg:flex xl:ml-14"
@@ -124,14 +127,14 @@ export async function HeaderActionsSlot({ params }: { params: BrowseRouteParams 
 export async function HeaderMobileMenuSlot({ params }: { params: BrowseRouteParams }) {
 	const { locale, channel } = await params;
 	const [navItems, content, tSearchBar] = await Promise.all([
-		getNavbarMenuItems(channel, locale).then((items) => serializeMenuForNav(items ?? [])),
-		getStorefrontContent(channel, locale),
+		optionalBrowse(getNavbarMenuItems(channel, locale)).then((items) => serializeMenuForNav(items ?? [])),
+		optionalBrowse(getStorefrontContent(channel, locale)),
 		getTranslations({ locale, namespace: "search.bar" }),
 	]);
 
 	return (
 		<MobileMenu>
-			<MobileNavLinks items={navItems} nav={content.chrome.nav} />
+			{content && <MobileNavLinks items={navItems} nav={content.chrome.nav} />}
 			<li className="py-3">
 				<SearchBar
 					locale={locale}

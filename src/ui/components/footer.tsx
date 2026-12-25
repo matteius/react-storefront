@@ -1,3 +1,4 @@
+import { optionalBrowse } from "@/lib/content/optional-browse";
 import { Suspense } from "react";
 import Link from "next/link";
 import { StorefrontRegionPicker } from "./storefront-region-picker";
@@ -26,7 +27,7 @@ export async function Footer({ locale, channel }: { locale: string; channel: str
 
 	const [channels, content] = await Promise.all([
 		shouldFetchChannelMetadata(resolvedSlugs) ? getCachedChannelsList() : Promise.resolve(null),
-		getStorefrontContent(channel, locale),
+		optionalBrowse(getStorefrontContent(channel, locale)),
 	]);
 
 	const localeOptions = getStorefrontLocaleOptions();
@@ -94,7 +95,7 @@ export async function Footer({ locale, channel }: { locale: string; channel: str
 							</Suspense>
 						</p>
 						<FooterAttribution />
-						<FooterPhotoCredits credits={content.surfaces.homepage.photoCredits} />
+						{content && <FooterPhotoCredits credits={content.surfaces.homepage.photoCredits} />}
 					</div>
 				</div>
 			</div>

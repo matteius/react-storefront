@@ -1,27 +1,37 @@
 blockExoticSubdeps: true
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
-- next@16.4.3
-- '@next/env@16.4.3'
-- '@next/playwright@16.4.3'
-- '@next/swc-darwin-arm64@16.4.3'
-- '@next/swc-darwin-x64@16.4.3'
-- '@next/swc-linux-arm64-gnu@16.4.3'
-- '@next/swc-linux-arm64-musl@16.4.3'
-- '@next/swc-linux-x64-gnu@16.4.3'
-- '@next/swc-linux-x64-musl@16.4.3'
-- '@next/swc-win32-arm64-msvc@16.4.3'
-- '@next/swc-win32-x64-msvc@16.4.3'
+  - next@16.4.6
+  - "@next/env@16.4.6"
+  - "@next/playwright@16.4.6"
+  - "@next/swc-darwin-arm64@16.4.6"
+  - "@next/swc-darwin-x64@16.4.6"
+  - "@next/swc-linux-arm64-gnu@16.4.6"
+  - "@next/swc-linux-arm64-musl@16.4.6"
+  - "@next/swc-linux-x64-gnu@16.4.6"
+  - "@next/swc-linux-x64-musl@16.4.6"
+  - "@next/swc-win32-arm64-msvc@16.4.6"
+  - "@next/swc-win32-x64-msvc@16.4.6"
 trustPolicy: no-downgrade
 trustPolicyExclude:
-- semver@6.3.1
+  - semver@6.3.1
 overrides:
+  axios@1: 1.22.0
+  yaml@2: 2.8.3
+  follow-redirects@1: 1.16.2
+  minimatch@10: 11.0.10
+  glob@13: 14.0.6
+  cross-spawn@7: 7.1.1
+  ws@8: 8.23.0
+  semver@7: 7.8.6
+  semver@6: 6.3.2
+  vite: 8.3.7
   graphql: 16.11.0
-  dset: '>=3.1.4'
-  micromatch: '>=4.0.8'
-  '@babel/runtime': '>=7.26.10'
-  '@babel/helpers': '>=7.26.10'
-  brace-expansion@>=2: '>=2.0.2'
+  dset: ">=3.1.4"
+  micromatch: ">=4.0.8"
+  "@babel/runtime": ">=7.26.10"
+  "@babel/helpers": ">=7.26.10"
+  brace-expansion@>=2: ">=2.0.2"
   postcss: 8.5.31
   picomatch@^2: 2.3.2
   picomatch@^4: 4.0.4
@@ -29,7 +39,7 @@ overrides:
   source-map-js: 1.2.2
   browserslist: 4.29.4
   baseline-browser-mapping: 2.11.31
-  postcss-selector-parser: 7.1.7
-  '@babel/core@^7': 7.29.6
-  '@graphql-tools/wrap@^11': 11.2.2
+  postcss-selector-parser: 7.1.8
+  "@babel/core@^7": 7.29.6
+  "@graphql-tools/wrap@^11": 11.2.2
   eslint-import-resolver-typescript: 4.4.5
